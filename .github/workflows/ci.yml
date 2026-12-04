@@ -16,7 +16,7 @@ jobs:
       postgres:
         image: postgres:15
         env:
-          POSTGRES_DB: employee_db
+          POSTGRES_DB: employeedb
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: yourpassword
         ports:
