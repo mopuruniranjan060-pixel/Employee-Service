@@ -12,6 +12,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: employee_db
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: yourpassword
+        ports:
+          - 5432:5432
+
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
@@ -25,4 +35,8 @@ jobs:
 
       - name: Build and test
         working-directory: "JavaBackendWork/Employee Management System"
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/employee_db
+          DB_USERNAME: postgres
+          DB_PASSWORD: yourpassword
         run: mvn clean test
