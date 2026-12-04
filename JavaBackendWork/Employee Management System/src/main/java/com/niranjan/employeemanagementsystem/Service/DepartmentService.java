@@ -23,7 +23,7 @@ public class DepartmentService {
     }
 
     public Department getByName(String name) {
-        return repo.findByDepartmentName(name); }
+        return repo.findByDeptname(name); }
 
     public void delete(int id) {
         repo.deleteById(id); }
